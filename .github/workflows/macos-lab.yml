@@ -152,6 +152,20 @@ jobs:
           else
             python3 ../device/scripts/prepare-macos-install.py --reuse-policies
           fi
+      - name: Pre-seed Ath12kWifi FreeBSD sources
+        run: |
+          set -euo pipefail
+          d=device/drivers/Ath12kWifi/deps/freebsd
+          if [ ! -d "$d/.git" ]; then
+            mkdir -p "$d"
+            git -C "$d" init -q
+            git -C "$d" remote add origin https://github.com/freebsd/freebsd-src.git
+            git -C "$d" fetch -q --depth 1 origin 95719d8a895bf8170851e9844d9b4092b1d2b6fe
+            git -C "$d" checkout -q FETCH_HEAD
+            git -C "$d" sparse-checkout init --cone
+            git -C "$d" sparse-checkout set sys
+          fi
+          git -C "$d" rev-parse HEAD
       - name: Build images
         id: build-images
         working-directory: device
