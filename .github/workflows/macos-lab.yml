@@ -53,8 +53,8 @@ jobs:
       - name: Check out core sources
         uses: actions/checkout@v4
         with:
-          repository: UniXNU/UniXNU
-          ref: ${{ inputs.core_ref }}
+          repository: meepozet/UniXNU
+          ref: fix/rust-pac-outlined-tail-call-regs
           path: UniXNU
           submodules: recursive
       - name: Check out firmware sources
